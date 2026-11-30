@@ -1,4 +1,34 @@
-# QSON — `.qson` Execution Trace
+# QSON — Open AI provenance and intelligence attribution
+
+**Intelligence should retain its ancestry.**
+
+QSON is an MIT-licensed, JSON-based execution-trace format from Nicholas Hartman / American Milestone Inc. The **Universal QSON Adoption Project** aims to make recorded intellectual contributions portable across human, AI and hybrid workflows — without a paid account, proprietary model or mandatory central service.
+
+Use the existing QSON v1 format to record execution events, actors, evidence and references. Help develop interoperable attribution and verification profiles that preserve declared intellectual lineage across derived artifacts.
+
+[Read the specification](spec/qson_v1.md) · [Inspect an example](examples/basic.qson) · [Join the adoption project](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+## Try QSON now
+
+Clone the repository and validate the supplied execution ledger against its JSON Schema:
+
+```sh
+git clone https://github.com/nhartman000/qson.git
+cd qson
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install jsonschema
+python -c "import json,jsonschema; jsonschema.validate(json.load(open('examples/basic.qson')),json.load(open('schema/qson.schema.json'))); print('QSON schema: PASS')"
+```
+
+Schema validation checks structure, not authorship, signatures, execution truth or completeness of lineage.
+
+## Universal adoption
+
+The current format is available today; cross-provider adapters, signed attribution inheritance and independent cryptographic verification are adoption-project development goals, not features claimed to be complete. Contributions are welcome from AI agent developers, research teams, software supply-chain engineers and independent implementers. See [contributing](CONTRIBUTING.md).
+
+## QSON execution trace
 
 **QSON** is Nicholas Hartman / American Milestone Inc.'s immutable/auditable execution-trace layer within the MG8 file family.
 
