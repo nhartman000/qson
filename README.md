@@ -123,4 +123,6 @@ This repository establishes the generic QSON trace contract. Domain-specific evi
 
 ## License
 
-Copyright (c) 2026 American Milestone Inc. All rights reserved. Original code and independently authored specifications are publicly viewable for evaluation only — see [LICENSE](LICENSE). Copies obtained earlier under the previous MIT license keep the rights that license granted.
+Copyright (c) 2026 American Milestone Inc. QSON's original code and independently authored specifications are available under the [MIT License](LICENSE), permitting free use, modification and redistribution, including commercial use, subject to preservation of the required copyright and permission notices. Third-party materials remain subject to their respective licenses.
+
+QSON encourages portable, verifiable attribution of human and AI contributions. Intellectual lineage is a protocol objective, not an additional restriction on the MIT license. No paid account or permission request is required to adopt the MIT-licensed materials.
