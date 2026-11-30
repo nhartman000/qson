@@ -1,15 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "qson (MG8 family): qson is .qson file format stands for queriable structured ordered notation and is an audit log of the mg8 file structure responses and gate passes from .g8son files"
+title: "QSON — Open execution trace and intelligence provenance"
 authors:
   - given-names: Nicholas C.
     family-names: Hartman
     affiliation: American Milestone Inc
 repository-code: "https://github.com/nhartman000/qson"
-license: LicenseRef-Proprietary
+license: MIT
 keywords:
   - deterministic AI
   - MG8
   - NYCH
   - high-assurance AI
+  - AI provenance
+  - intellectual attribution
+  - execution trace
