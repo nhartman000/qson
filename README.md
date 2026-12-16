@@ -2,11 +2,11 @@
 
 **Intelligence should retain its ancestry.**
 
-QSON is an MIT-licensed, JSON-based execution-trace format from Nicholas Hartman / American Milestone Inc. The **Universal QSON Adoption Project** aims to make recorded intellectual contributions portable across human, AI and hybrid workflows — without a paid account, proprietary model or mandatory central service.
+QSON is a proprietary, JSON-based execution-trace format from Nicholas Hartman / American Milestone Inc. The **Universal QSON Adoption Project** aims to make recorded intellectual contributions portable across human, AI and hybrid workflows — without a paid account, proprietary model or mandatory central service.
 
 Use the existing QSON v1 format to record execution events, actors, evidence and references. Help develop interoperable attribution and verification profiles that preserve declared intellectual lineage across derived artifacts.
 
-[Read the specification](spec/qson_v1.md) · [Inspect an example](examples/basic.qson) · [Join the adoption project](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Read the specification](spec/qson_v1.md) · [Inspect an example](examples/basic.qson) · [Join the adoption project](CONTRIBUTING.md) · [License](LICENSE)
 
 ## Try QSON now
 
@@ -153,6 +153,4 @@ This repository establishes the generic QSON trace contract. Domain-specific evi
 
 ## License
 
-Copyright (c) 2026 American Milestone Inc. QSON's original code and independently authored specifications are available under the [MIT License](LICENSE), permitting free use, modification and redistribution, including commercial use, subject to preservation of the required copyright and permission notices. Third-party materials remain subject to their respective licenses.
-
-QSON encourages portable, verifiable attribution of human and AI contributions. Intellectual lineage is a protocol objective, not an additional restriction on the MIT license. No paid account or permission request is required to adopt the MIT-licensed materials.
+Copyright (c) 2026 American Milestone Inc. All rights reserved. QSON's code and specifications are proprietary; no copying, modification, redistribution or use is permitted without prior written permission. See [LICENSE](LICENSE). Third-party materials remain subject to their respective licenses.

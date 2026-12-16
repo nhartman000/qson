@@ -12,7 +12,7 @@ QSON v1 is the existing execution-trace contract. The adoption initiative invite
 - Propose cryptographic signing, canonical serialization, external checkpoints and independent verification using established standards.
 - Document how a derived artifact can retain declared parent references without disclosing confidential source material.
 
-Open a GitHub issue describing the problem, desired interoperability and a minimal reproducible example. For code or specification changes, open a pull request and explain the evidence and tests. Identify your contribution and disclose material AI assistance where appropriate. By submitting, you confirm you have permission to contribute under this repository's MIT license; do not submit third-party proprietary information.
+Open a GitHub issue describing the problem, desired interoperability and a minimal reproducible example. For code or specification changes, open a pull request and explain the evidence and tests. Identify your contribution and disclose material AI assistance where appropriate. By submitting, you confirm you have permission to contribute under this repository's license; do not submit third-party proprietary information.
 
 ## Principles
 
