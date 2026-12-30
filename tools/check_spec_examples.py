@@ -11,7 +11,9 @@ from pathlib import Path
 from jsonschema import Draft7Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
-V = Draft7Validator(json.loads((ROOT / "schema" / "qson.schema.json").read_text()), format_checker=FormatChecker())
+SCHEMA = json.loads((ROOT / "schema" / "qson.schema.json").read_text())
+Draft7Validator.check_schema(SCHEMA)
+V = Draft7Validator(SCHEMA, format_checker=FormatChecker())
 errors, checked = [], 0
 for md in sorted([*ROOT.glob("spec/*.md"), ROOT / "README.md"]):
     for i, block in enumerate(re.findall(r"```json\n(.*?)```", md.read_text(encoding="utf-8"), re.S), 1):
@@ -22,7 +24,7 @@ for md in sorted([*ROOT.glob("spec/*.md"), ROOT / "README.md"]):
         if isinstance(obj, dict) and "events" in obj:
             doc = obj
         elif isinstance(obj, dict) and {"trace_id", "run_id", "sequence"} <= set(obj):
-            doc = {"qson_version": "1.0", "run_id": obj["run_id"], "events": [obj]}
+            doc = {"qson_version": "1.1", "run_id": obj["run_id"], "events": [obj]}
         else:
             continue
         checked += 1
@@ -30,6 +32,24 @@ for md in sorted([*ROOT.glob("spec/*.md"), ROOT / "README.md"]):
 for ex in sorted(ROOT.glob("examples/*.qson")):
     checked += 1
     errors += [f"{ex.relative_to(ROOT)}: {list(e.absolute_path)} {e.message}" for e in V.iter_errors(json.loads(ex.read_text()))]
+# Test both legitimate INTERMEDIATE sources and malformed combinations.
+base = json.loads((ROOT / "examples/basic.qson").read_text())["events"][0]
+cases = [
+    ({"result": "INTERMEDIATE", "result_provenance": "U", "unresolved_reason": "unbound evaluator"}, True),
+    ({"result": "INTERMEDIATE", "result_provenance": "AUTHORED_INTERMEDIATE"}, True),
+    ({"result": "INTERMEDIATE"}, False),
+    ({"result": "INTERMEDIATE", "result_provenance": "U"}, False),
+    ({"result": "INTERMEDIATE", "result_provenance": "U", "unresolved_reason": " "}, False),
+    ({"result": "INTERMEDIATE", "result_provenance": "U", "unresolved_reason": None}, False),
+    ({"result": "INTERMEDIATE", "result_provenance": "AUTHORED_INTERMEDIATE", "unresolved_reason": "bad"}, False),
+    ({"result": "PASS", "result_provenance": "U", "unresolved_reason": "bad"}, False),
+    ({"result": "FAIL", "unresolved_reason": "bad"}, False),
+]
+for fields, valid in cases:
+    checked += 1
+    doc = {"qson_version": "1.1", "run_id": base["run_id"], "events": [dict(base, **fields)]}
+    if V.is_valid(doc) != valid:
+        errors.append(f"Unexpected validation result for {fields}")
 print(f"checked {checked} documents; {len(errors)} errors")
 for e in errors: print("  -", e)
 sys.exit(1 if errors else 0)

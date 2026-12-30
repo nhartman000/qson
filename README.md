@@ -2,9 +2,9 @@
 
 **Intelligence should retain its ancestry.**
 
-QSON is a proprietary, JSON-based execution-trace format from Nicholas Hartman / American Milestone Inc. The **Universal QSON Adoption Project** aims to make recorded intellectual contributions portable across human, AI and hybrid workflows — without a paid account, proprietary model or mandatory central service.
+QSON (Queriable Structured Ordered Notation) is a proprietary, JSON-based execution-trace format from Nicholas Hartman / American Milestone Inc. The **Universal QSON Adoption Project** aims to make recorded intellectual contributions portable across human, AI and hybrid workflows — without requiring a paid account, proprietary model or mandatory central service at the technical level (license terms still apply).
 
-Use the existing QSON v1 format to record execution events, actors, evidence and references. Help develop interoperable attribution and verification profiles that preserve declared intellectual lineage across derived artifacts.
+QSON v1.1 defines a portable representation of execution events, actors, evidence and references. Help develop interoperable attribution and verification profiles that preserve declared intellectual lineage across derived artifacts.
 
 [Read the specification](spec/qson_v1.md) · [Inspect an example](examples/basic.qson) · [Join the adoption project](CONTRIBUTING.md) · [License](LICENSE)
 
@@ -26,15 +26,13 @@ Schema validation checks structure, not authorship, signatures, execution truth 
 
 ## Universal adoption
 
-The current format is available today; cross-provider adapters, signed attribution inheritance and independent cryptographic verification are adoption-project development goals, not features claimed to be complete. Contributions are welcome from AI agent developers, research teams, software supply-chain engineers and independent implementers. See [contributing](CONTRIBUTING.md).
+The public specification is available for inspection today; implementation and use remain subject to the license below. Cross-provider adapters, signed attribution inheritance and independent cryptographic verification are adoption-project development goals, not features claimed to be complete. Contributions are welcome from AI agent developers, research teams, software supply-chain engineers and independent implementers. See [contributing](CONTRIBUTING.md).
 
 ## QSON execution trace
 
 **QSON** is Nicholas Hartman / American Milestone Inc.'s immutable/auditable execution-trace layer within the MG8 file family.
 
 A `.qson` record captures **what actually happened during execution**. It links the state presented to a gate, the gate definition that was attempted, the runtime execution identity, the result, the selected continuation, and the resulting state when one is produced.
-
-> The repository does not currently assign an expanded phrase to the acronym `QSON`; this documentation preserves the established `.qson` name without inventing one.
 
 ## Role in MG8
 
@@ -90,11 +88,11 @@ resulting .gst state (when produced)
 
 ## Append-only / immutable semantics
 
-QSON is intended as an **append-only execution record**.
+QSON specifies a **semantically append-only execution record**.
 
-A previously committed event should not be silently rewritten to change what the system claims occurred. If an event must be corrected, superseded, reviewed, or overridden, the correction should be represented by a new trace event linked to the prior event.
+A previously committed event MUST NOT be silently rewritten. Corrections, supersessions, reviews and overrides MUST append a new trace event linked to the prior event. The schema validates event structure, not storage history; a conforming runtime must enforce append-only persistence, identity uniqueness and ordering separately.
 
-This semantic immutability does **not** by itself claim a particular cryptographic ledger implementation. Hash chaining, signatures, Merkle structures, or external notarization may be added by profiles that explicitly define them.
+This semantic immutability does **not** by itself claim a particular cryptographic ledger implementation. Hash chaining, signatures, Merkle structures, or external notarization may be added by profiles that explicitly define and verify them. Optional hash/signature fields in the base schema do not implement these mechanisms.
 
 ## Minimum event fields
 
@@ -112,6 +110,10 @@ The canonical minimum event model includes:
 - actor/evaluator identity or type where relevant
 - timestamp and/or deterministic execution index
 - metadata/evidence references when required
+
+## INTERMEDIATE provenance (v1.1)
+
+The canonical result enum remains `PASS`, `FAIL`, `INTERMEDIATE`. Every `INTERMEDIATE` event MUST carry `result_provenance`: `U` (unresolved evaluation) or `AUTHORED_INTERMEDIATE` (deliberate authored intermediate result). `U` MUST also carry a nonblank `unresolved_reason`; the schema rejects missing, empty or whitespace-only reasons and conflicting result/provenance pairs. An INTERMEDIATE is not implicit permission to continue. Historical v1.0 records with missing provenance remain ambiguous; validate them against the archived v1.0 schema, do not rewrite them or infer provenance.
 
 ## QSON and overrides
 
@@ -141,8 +143,8 @@ QSON is the runtime trace artifact; it is not itself the complete TCTA algebra.
 
 ## Repository structure
 
-- [`spec/qson_v1.md`](spec/qson_v1.md) — canonical QSON v1 trace specification
-- [`schema/qson.schema.json`](schema/qson.schema.json) — minimum interoperable event-ledger schema
+- [`spec/qson_v1.md`](spec/qson_v1.md) — canonical QSON v1.1 trace specification
+- [`schema/qson.schema.json`](schema/qson.schema.json) — current interoperable event-ledger schema (v1.1)
 - [`examples/basic.qson`](examples/basic.qson) — minimal trace example
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — execution and provenance architecture
 - [`docs/PROVENANCE.md`](docs/PROVENANCE.md) — scope and provenance baseline

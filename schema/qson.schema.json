@@ -25,7 +25,11 @@
       "additionalProperties": true
     }
   },
-  "required": ["qson_version", "run_id", "events"],
+  "required": [
+    "qson_version",
+    "run_id",
+    "events"
+  ],
   "definitions": {
     "actor": {
       "type": "object",
@@ -40,7 +44,10 @@
           "minLength": 1
         }
       },
-      "required": ["type", "id"]
+      "required": [
+        "type",
+        "id"
+      ]
     },
     "event": {
       "type": "object",
@@ -81,16 +88,31 @@
         },
         "result": {
           "type": "string",
-          "enum": ["PASS", "FAIL", "INTERMEDIATE"]
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INTERMEDIATE"
+          ]
         },
         "action": {
-          "type": ["string", "object", "null"]
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
         },
         "output_state_id": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "operation": {
-          "type": ["string", "object", "null"]
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
         },
         "actor": {
           "$ref": "#/definitions/actor"
@@ -121,9 +143,97 @@
         "event_hash": {
           "type": "string"
         },
-        "signature": {}
+        "signature": {},
+        "result_provenance": {
+          "type": "string",
+          "enum": [
+            "U",
+            "AUTHORED_INTERMEDIATE"
+          ]
+        },
+        "unresolved_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
       },
-      "required": ["trace_id", "run_id", "sequence", "event_type", "actor"]
+      "required": [
+        "trace_id",
+        "run_id",
+        "sequence",
+        "event_type",
+        "actor"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "INTERMEDIATE"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          },
+          "then": {
+            "required": [
+              "result_provenance"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "result_provenance"
+            ]
+          },
+          "then": {
+            "required": [
+              "result"
+            ],
+            "properties": {
+              "result": {
+                "const": "INTERMEDIATE"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "result_provenance"
+            ],
+            "properties": {
+              "result_provenance": {
+                "const": "U"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unresolved_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unresolved_reason"
+            ]
+          },
+          "then": {
+            "required": [
+              "result_provenance"
+            ],
+            "properties": {
+              "result_provenance": {
+                "const": "U"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
