@@ -1,4 +1,4 @@
-# QSON Specification v1
+# QSON Specification v1.1 — Queriable Structured Ordered Notation
 
 **Author:** Nicholas Hartman / American Milestone Inc.  
 **Scope:** immutable/auditable execution-event tracing for the MG8 file family
@@ -81,7 +81,23 @@ FAIL
 INTERMEDIATE
 ```
 
-QSON records the result; it does not redefine its semantics.
+QSON records the result; it does not redefine its semantics. INTERMEDIATE is not implicit permission to continue.
+
+### 5.1 INTERMEDIATE provenance
+
+Every event with `result: INTERMEDIATE` MUST carry the event-level `result_provenance` discriminator: `U` denotes an unresolved evaluation (e.g., unbound evaluator, stale or missing evidence, wrong-typed input, exception); `AUTHORED_INTERMEDIATE` denotes a deliberate authored intermediate result. An event with provenance `U` MUST contain a nonblank string `unresolved_reason`. This field is reserved for `U`. Provenance is not permitted on PASS or FAIL; unresolved *inputs* to a decisive operator remain in evidence, not in the event-level result discriminator.
+
+The v1.1 schema rejects ambiguous INTERMEDIATE events, U without a reason, and contradictory provenance/result pairs. Runtimes MUST preserve actual evaluator provenance and enforce these constraints before persistence; schema validation cannot prove the writer classified the result truthfully. Example result fields:
+
+```json
+{
+  "result": "INTERMEDIATE",
+  "result_provenance": "U",
+  "unresolved_reason": "Required evaluator is unbound"
+}
+```
+
+New ledgers using this revision identify themselves as `qson_version: 1.1`. Historical v1.0 ledgers may lack the discriminator; retain their original bytes and validate them against `schema/qson-v1.0.schema.json`. Do not relabel ambiguous historical events as authored or unresolved without evidence.
 
 ## 6. State linkage
 
@@ -144,7 +160,7 @@ The actor record should distinguish **who/what evaluated** from **who/what later
 
 An override MUST NOT silently rewrite the original event.
 
-A new event should reference the event it supersedes or overrides:
+A new event MUST reference the event it supersedes or overrides:
 
 ```json
 {
@@ -163,7 +179,7 @@ This preserves both the original gate result and the later decision.
 
 ## 11. Correction / supersession
 
-If a stored event is discovered to contain incorrect metadata, the ledger should append a correction/supersession event rather than mutating historical content.
+If a stored event is discovered to contain incorrect metadata, the ledger MUST append a correction/supersession event rather than mutating historical content.
 
 A profile may use fields such as:
 
@@ -177,7 +193,7 @@ provided their semantics are explicit.
 
 QSON is semantically append-only.
 
-This means historical events are treated as committed execution claims. It does not require a particular storage engine or cryptographic mechanism.
+This means historical events are treated as committed execution claims and MUST NOT be silently replaced. A runtime MUST enforce this persistence property; the JSON Schema alone cannot check historical mutation, unique trace identities, ordering across snapshots, or execution truth. It does not require a particular storage engine or cryptographic mechanism.
 
 A stronger profile MAY add:
 
@@ -187,7 +203,7 @@ A stronger profile MAY add:
 - Merkle roots,
 - external timestamping/notarization.
 
-These mechanisms are optional until separately specified.
+These mechanisms are optional until separately specified. Optional hash or signature fields do not specify canonicalization, a verification algorithm, signing trust or external anchoring.
 
 ## 13. Evidence and metadata
 
@@ -218,7 +234,7 @@ runtime_error
 review
 ```
 
-No event type should erase the event it refers to.
+No event type may erase the event it refers to.
 
 ## 15. Relationship to CIIU
 
