@@ -1,4 +1,31 @@
-# QSON — Open AI provenance and intelligence attribution
+# QSON — Runtime audit and independent replay
+
+**QSON** is the runtime-written, ordered audit and independently replayable evidence format in the MG8 engineering standard. It records the checks that ran against declared policy and context and enables an authorized reviewer to re-run and compare them.
+
+## MG8 engineering standard — ownership and responsibilities
+
+MG8 is a portable engineering standard for gated execution, not a domain-specific compliance platform. The container format, runtime and conformance suite are the common engineering contract; the rules and decisions remain with the parties that own them.
+
+| Seat | Owns / controls | Responsibility |
+|---|---|---|
+| **Rule owner** | `.g8son` — signed, versioned gate definitions | Writes and approves the gates and required coverage. The rule owner does not operate the independent checking process. |
+| **Context provider** | `.gst` — structured state, request and evidence | Supplies the context and evidence, never the rule owner's gates. |
+| **Operator** | MG8 runtime; resolved `.ork` under the approved profile | Runs the gates in the prescribed sequence and writes the `.qson` record. Does not rewrite the rules or approve the final action. |
+| **Container distributor** | `.mg8` — portable execution unit | Binds and exchanges the authorized gate, context, orchestration and trace resources. |
+| **Decision authority** | Final approval or release | Retains authority over the consequential action. Admission by MG8 does not itself authorize release. |
+| **Independent reviewer** | Authorized container and replay material | Re-runs the checks and verifies the runtime-generated QSON against the bound policy and context, rather than relying on an application self-attestation. |
+
+The rule owner and operator occupy distinct seats when independent operation is claimed. Independence does not require third-party hosting; it requires separation of control and the ability of an authorized reviewer to re-run the declared checks. The runtime runs the gates and **writes** QSON; QSON is the audit record, not the executable gate program.
+
+Case dispositions under the proposed profile are **ADMITTED**, **HELD**, or **NEEDS_MORE** (with the specific evidence gap). The base G8SON gate results remain PASS, FAIL and INTERMEDIATE.
+
+[Policy authority and independent replay profile v0.1](https://github.com/nhartman000/mg8/blob/main/spec/policy_authority_replay_v0.1.md) · [Compatibility and named profiles](https://github.com/nhartman000/mg8/blob/main/docs/COMPATIBILITY.md) · [Format authorities](https://github.com/nhartman000/mg8/blob/main/docs/REPOSITORY_AUTHORITY.md)
+
+An executable MG8 enforcement runtime implementation exists and is available for technical evaluation on request. The profile's cross-implementation conformance suite is a specified development target; current runtime and schema tests cover their declared implementation profiles, not universal certification.
+
+> **Scope:** An authenticated, independently verified QSON record evidences execution order and results, not whether the gates were good rules or whether external claims were true; a schema-valid or unsigned log alone cannot prove historical execution.
+
+## Provenance and broader adoption
 
 **Intelligence should retain its ancestry.**
 
@@ -33,8 +60,6 @@ The current format is available today; cross-provider adapters, signed attributi
 **QSON** is Nicholas Hartman / American Milestone Inc.'s immutable/auditable execution-trace layer within the MG8 file family.
 
 A `.qson` record captures **what actually happened during execution**. It links the state presented to a gate, the gate definition that was attempted, the runtime execution identity, the result, the selected continuation, and the resulting state when one is produced.
-
-> The repository does not currently assign an expanded phrase to the acronym `QSON`; this documentation preserves the established `.qson` name without inventing one.
 
 ## Role in MG8
 
