@@ -256,3 +256,11 @@ For reproducible event ordering, an MG8/QSON runtime SHOULD define:
 This specification defines the QSON execution/audit trace contract.
 
 It does not fully specify `.gst`, `.g8son`, `.ork`, `.mg8`, or `.mg8pk`, and it does not claim cryptographic immutability unless a stronger profile explicitly implements and validates it.
+
+## 18. Runtime authorship and independently re-runnable audit
+
+The [Policy Authority and Independent Replay profile v0.1](https://github.com/nhartman000/mg8/blob/main/spec/policy_authority_replay_v0.1.md) defines QSON as the runtime-written audit record of the rule owner's approved gates evaluated against the context provider's GST. The operator runs the gates; QSON is written, not executed as a gate program. Rule owner and operator are distinct seats for independent operation. An authorized reviewer need not trust the application's self-attestation and can re-run the checks with the bound container, pinned definitions, captured evidence and declared runtime/evaluator profile.
+
+Replay must bind policy versions/signatures and source digests, input snapshot, actual ORK order, evaluator versions, coverage, decisions, evidence, and trace sequence. Fresh nondeterministic model calls are not equivalent to replay from recorded evidence. The active profile declares normalization for run IDs/timestamps, comparisons and missing dependencies. A later correction is appended; prior records are not edited.
+
+A verified record can evidence what ran and in what order, not whether the gates were good rules or the underlying statements were true. Schema validity and unkeyed hashes alone do not authenticate historical execution; signed or attested integrity, trust anchors and freshness may be required for stronger evidence claims. The base QSON schema remains unchanged; additional replay and authenticity requirements are versioned profile requirements.
